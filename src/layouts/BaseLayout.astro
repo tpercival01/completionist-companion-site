@@ -1,0 +1,236 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description =
+    "Completionist Companion turns overwhelming completion progress into one focused gameplay directive.",
+} = Astro.props;
+
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+).href;
+
+const socialImageURL = new URL(
+  "/app-icon.png",
+  Astro.site ?? Astro.url,
+).href;
+
+const currentPath =
+  Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navigation = [
+  {
+    href: "/how-it-works",
+    label: "Protocol",
+  },
+  {
+    href: "/games",
+    label: "Games",
+  },
+  {
+    href: "/updates",
+    label: "Updates",
+  },
+  {
+    href: "/support",
+    label: "Support",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>{title}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="generator"
+      content={Astro.generator}
+    />
+
+    <meta
+      name="theme-color"
+      content="#04070a"
+    />
+
+    <link
+      rel="canonical"
+      href={canonicalURL}
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      href="/app-icon.png"
+    />
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:site_name"
+      content="Completionist Companion"
+    />
+
+    <meta
+      property="og:title"
+      content={title}
+    />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:url"
+      content={canonicalURL}
+    />
+
+    <meta
+      property="og:image"
+      content={socialImageURL}
+    />
+
+    <meta
+      property="og:image:width"
+      content="1024"
+    />
+
+    <meta
+      property="og:image:height"
+      content="1024"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="The Completionist Companion Curator app icon."
+    />
+
+    <meta
+      name="twitter:card"
+      content="summary"
+    />
+
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    <meta
+      name="twitter:image"
+      content={socialImageURL}
+    />
+  </head>
+
+  <body>
+    <div
+      class="ambient-grid"
+      aria-hidden="true"
+    >
+    </div>
+
+    <header class="site-header">
+      <a
+        class="brand"
+        href="/"
+        aria-label="Completionist Companion home"
+      >
+        <img
+          src="/app-icon.png"
+          alt=""
+          width="42"
+          height="42"
+        />
+
+        <span class="brand-copy">
+          <strong>
+            Completionist Companion
+          </strong>
+
+          <span>
+            Curator protocol
+          </span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        {
+          navigation.map((item) => (
+            <a
+              href={item.href}
+              aria-current={
+                currentPath === item.href
+                  ? "page"
+                  : undefined
+              }
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>
+          Completionist Companion
+        </strong>
+
+        <p>
+          An independent completion-planning
+          companion from Percival Studio.
+        </p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <a href="/privacy">
+          Privacy
+        </a>
+
+        <a href="/support">
+          Support
+        </a>
+      </nav>
+
+      <p class="copyright">
+        © 2026 Percival Studio
+      </p>
+    </footer>
+  </body>
+</html>
