@@ -1,0 +1,116 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+const questions = [
+  {
+    question:
+      "Does Completionist Companion import my game account automatically?",
+    answer:
+      "No. Progress is entered manually. The app does not connect to a publisher account or automatically read live statistics.",
+  },
+  {
+    question:
+      "How does the Curator choose a directive?",
+    answer:
+      "The deterministic planner considers unresolved progress, available time, permitted modes and your selected focus. Identical inputs produce the same directive.",
+  },
+  {
+    question:
+      "Can I change an active directive?",
+    answer:
+      "Yes. Replacing or purging an active directive requires confirmation so that an experiment is not removed accidentally.",
+  },
+  {
+    question:
+      "How do I move progress to another device?",
+    answer:
+      "Open the Control Node, choose Data Transfer and export a JSON backup. Import that file on the other device and choose Merge or Replace.",
+  },
+  {
+    question:
+      "What happens when a seasonal pack changes?",
+    answer:
+      "Existing recognised progress remains stored. Imports are validated against the installed pack, and retired references in experiment logs are shown with friendly retired-record wording.",
+  },
+  {
+    question:
+      "Does the app require an account?",
+    answer:
+      "No. Progress, preferences, active directives and experiment logs are stored locally on the device.",
+  },
+];
+---
+
+<ContentLayout
+  title="Support | Completionist Companion"
+  description="Help with progress entry, Curator directives, seasonal data, backups and Completionist Companion diagnostics."
+  eyebrow="System support"
+  heading="Resolve an anomaly."
+  introduction="Find guidance for progress entry, planning, seasonal updates, backups and beta diagnostics."
+>
+  <section class="content-section">
+    <div class="content-section-header">
+      <p class="eyebrow">
+        Common questions
+      </p>
+
+      <h2>
+        Before contacting support.
+      </h2>
+    </div>
+
+    <div class="faq-list">
+      {
+        questions.map((item) => (
+          <details>
+            <summary>
+              {item.question}
+            </summary>
+
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="contact-panel">
+    <p class="eyebrow">
+      Contact
+    </p>
+
+    <h2>
+      Report a problem.
+    </h2>
+
+    <p>
+      Email
+      {" "}
+      <a href="mailto:support@thomaspercival.dev">
+        support@thomaspercival.dev
+      </a>
+      {" "}
+      for help with Completionist Companion.
+    </p>
+
+    <p>
+      Include:
+    </p>
+
+    <ul>
+      <li>Your iPhone model</li>
+      <li>Your iOS version</li>
+      <li>The app version and build</li>
+      <li>The installed game-pack version</li>
+      <li>The affected game and screen</li>
+      <li>A description of the expected and actual result</li>
+    </ul>
+
+    <p>
+      The Control Node can generate a beta
+      diagnostics summary. Do not include
+      passwords, account credentials or other
+      sensitive personal information.
+    </p>
+  </section>
+</ContentLayout>

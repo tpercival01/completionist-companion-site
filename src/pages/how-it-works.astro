@@ -1,0 +1,156 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+const steps = [
+  {
+    code: "01 // DECLARE",
+    title: "Record the current state",
+    detail:
+      "Enter weapon levels, completed challenges and collection records through the Arsenal and Archive.",
+  },
+  {
+    code: "02 // CONFIGURE",
+    title: "Set the experiment parameters",
+    detail:
+      "Choose the time available, permitted modes and whether the Curator should prioritise camos, progression or mastery.",
+  },
+  {
+    code: "03 // EXECUTE",
+    title: "Follow one directive",
+    detail:
+      "Receive a primary target, supporting objectives, a challenge-aware loadout and a clear stopping condition.",
+  },
+  {
+    code: "04 // RECORD",
+    title: "Conclude the experiment",
+    detail:
+      "Record the progress gained and actual duration. The next directive is calculated from the updated archive.",
+  },
+];
+---
+
+<ContentLayout
+  title="How It Works | Completionist Companion"
+  description="How the Curator converts completion progress, available time and mode preferences into one deterministic gameplay directive."
+  eyebrow="Curator protocol"
+  heading="One decision instead of another checklist."
+  introduction="Completionist Companion reduces a large completion backlog into a single session that fits the time and modes available to you."
+>
+  <section class="content-section">
+    <div class="content-section-header">
+      <p class="eyebrow">
+        Operational sequence
+      </p>
+
+      <h2>
+        From progress to directive.
+      </h2>
+    </div>
+
+    <div class="step-list">
+      {
+        steps.map((step) => (
+          <article class="step-card">
+            <span>{step.code}</span>
+
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="content-section-header">
+      <p class="eyebrow">
+        Deterministic planning
+      </p>
+
+      <h2>
+        The same state produces the same answer.
+      </h2>
+
+      <p>
+        The Curator is a deterministic
+        recommendation engine rather than an
+        open-ended chatbot. Identical progress
+        and preferences produce the same
+        directive.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-card">
+        <span class="card-code">
+          Primary target
+        </span>
+
+        <h3>
+          One objective leads
+        </h3>
+
+        <p>
+          The planner selects one unresolved
+          objective that can meaningfully move
+          your completion state forward.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="card-code">
+          Supporting progress
+        </span>
+
+        <h3>
+          Compatible work follows
+        </h3>
+
+        <p>
+          Related objectives are ranked by
+          mode, weapon and challenge
+          compatibility rather than selected
+          arbitrarily.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <span class="card-code">
+          Loadout guidance
+        </span>
+
+        <h3>
+          Built around the challenge
+        </h3>
+
+        <p>
+          Recommended attachments and reticles
+          support the assigned objective,
+          subject to the data available in the
+          installed pack.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice-panel">
+    <p class="eyebrow">
+      Operational boundaries
+    </p>
+
+    <h2>
+      A focused planning tool, not live game telemetry.
+    </h2>
+
+    <p>
+      Completionist Companion does not connect
+      to your publisher account, read live
+      matches or guarantee a competitive-meta
+      loadout. Progress is entered manually,
+      and recommendations are generated from
+      the installed seasonal data pack.
+    </p>
+  </section>
+</ContentLayout>
